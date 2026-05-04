@@ -1,0 +1,30 @@
+project Nautrix is
+
+   for Languages use ("Ada");
+   for Source_Dirs use ("src", "tests");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+   for Main use
+     ("test_kalman.adb",
+      "test_fusion.adb",
+      "test_association.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use
+        ("-gnat2012",
+         "-gnatwa",
+         "-gnatyM100",
+         "-O2",
+         "-fstack-check",
+         "-gnata");        --  pragma Assert enabled
+   end Compiler;
+
+   package Builder is
+      for Default_Switches ("Ada") use ("-j4");
+   end Builder;
+
+   package Binder is
+      for Default_Switches ("Ada") use ("-Es");
+   end Binder;
+
+end Nautrix;
